@@ -13,17 +13,14 @@ jobs:
           distribution: 'temurin'
       - name: Unzip Project
         run: |
-          ls -lh
           unzip -o "MonkMode_AndroidProject.zip" -d project
-          ls -R project | head -n 200
-          find project -name "gradlew"
+          ls -R project
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v3
       - name: Build APK
         run: |
-          APP_DIR=$(dirname $(find project -name "gradlew" | head -n 1))
-          echo "APP_DIR=$APP_DIR"
-          cd "$APP_DIR"
-          chmod +x gradlew
-          ./gradlew assembleDebug
+          cd project/MonkMode
+          gradle assembleDebug --stacktrace
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
